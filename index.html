@@ -95,6 +95,18 @@ nav button.on{color:var(--acc-ink)}
 #toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:4px 4px 4px 14px}
 .toast-act{background:transparent;color:var(--bg);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px}
 .bezkcal{color:var(--bad-ink);font-size:14px}
+.g-hint{font-size:13px;margin:6px 0 10px}
+.g-poz .grow{display:flex;flex-direction:column}
+.g-src{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.g-poz .g-src{margin-left:0}
+.g-gram{max-width:72px;text-align:right}
+.g-k{min-width:62px;text-align:right}
+.g-sum{margin:10px 0}
+.g-okres{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.g-okres h3{margin:0 0 6px;font-size:15px}
+.g-tydz{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.g-tydz input{margin-top:8px}
+.g-karta p{margin:6px 0;font-size:14px}
 .kd-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
 .kd-row .kd-q{font-weight:600;color:var(--text)}
 .kd-row .kd-done{color:var(--gold);font-weight:600}
@@ -857,6 +869,13 @@ body.kz-on{overflow:hidden}
     <button id="wBreakEnd" class="ghost wide hidden">Koniec pracy na dziś</button>
     <div id="wLines"></div>
   </div>
+  <!-- Suplementy (7.12): codziennie „wziąłeś?” + jedna ocena dnia; co tydzień ocena każdego aktywnego; karty z faktami ze źródeł (tablice suplementy, suplementy_dziennik). -->
+  <div class="card hidden" id="supCard">
+    <h2>Suplementy</h2>
+    <div id="supDzis"></div>
+    <div id="supTydz"></div>
+    <details id="supKarty"><summary>Karty suplementów <span class="muted" id="supN"></span></summary><div id="supLista"></div></details>
+  </div>
 </section>
 
 <!-- JEDZENIE -->
@@ -883,8 +902,15 @@ body.kz-on{overflow:hidden}
     <div class="msum" id="menuSum"></div>
     <p class="mbuy hidden" id="menuBuy"></p>
   </div>
-  <a class="talk talk-main narrowonly" href="https://claude.ai/projects" target="_blank" rel="noopener">Powiedz Claude, co zjadłeś</a>
-  <p class="muted talk-hint narrowonly">Claude policzy kalorie i białko i od razu zapisze tutaj.</p>
+  <!-- Jedzenie głosem (7.12): tekst z dyktowania → pozycje z tabeli USDA (glos.js) → podgląd → zapis. Apka nie słucha mikrofonu sama. -->
+  <div class="card" id="gJCard">
+    <h2>Powiedz, co zjadłeś</h2>
+    <textarea id="gJTxt" aria-label="Co zjadłeś" placeholder="np. 3 jajka, 2 kromki chleba, 150 g skyru i banan"></textarea>
+    <p class="muted g-hint">Stuknij mikrofon na klawiaturze i mów. Dyktowanie robi telefon (może użyć serwera Apple) – możesz też po prostu pisać.</p>
+    <button id="gJGo" class="ghost wide">Policz</button>
+    <div id="gJPrev"></div>
+  </div>
+  <div class="card" id="gJOkres"></div>
   <div class="card" id="jZjedzone">
     <h2>Zjedzone</h2>
     <div id="meals"></div>
@@ -923,8 +949,14 @@ body.kz-on{overflow:hidden}
 
 <!-- TRENING: plany z postępem i ostatnie treningi; serie zapisuje Claude z rozmowy -->
 <section id="v-trening" class="hidden">
-  <a class="talk talk-main narrowonly" href="https://claude.ai/projects" target="_blank" rel="noopener">Powiedz Claude, co zrobiłeś</a>
-  <p class="muted talk-hint narrowonly">Powiedz np. „ławka: 50 kg 8, 8, 7”. Pierwsza seria z pustą sztangą to zawsze rozgrzewka. Odwołane zajęcia też powiedz – nie liczą się jako opuszczone.</p>
+  <!-- Trening głosem (7.12): tekst → ćwiczenia z seriami (glos.js) → podgląd → zapis jedną funkcją bazy trening_glosem (bez dubli przy ponowieniu). -->
+  <div class="card" id="gTCard">
+    <h2>Powiedz trening</h2>
+    <textarea id="gTTxt" aria-label="Jaki trening zrobiłeś" placeholder="np. przysiad 3x10 100 kg, wyciskanie płasko 80 kg 8, 8, 7"></textarea>
+    <p class="muted g-hint">Mikrofon na klawiaturze albo pisz. Odwołane zajęcia i rozgrzewki dalej mówisz Claude.</p>
+    <button id="gTGo" class="ghost wide">Rozpoznaj</button>
+    <div id="gTPrev"></div>
+  </div>
   <div class="card coach" id="wTrener">
     <h2 id="wTTitle">Trener</h2>
     <ol id="wTItems" class="coach-items"></ol>
@@ -1048,6 +1080,8 @@ body.kz-on{overflow:hidden}
 <script type="module">
 import { ymd, hoursBetween, isFuture, mealTime, ruleState, dayOnResume, addDays, weekStart, findGap, weekStats, partOfDay, missingToday, planWithoutToggles, parseCoach, quickFromHistory, matchesQuery, nextView, withWorkoutDays, trainingWeeks, progressSummary, sortWorkouts, exerciseProgress, progressFor, setCounts, fmtSet, fmtKg, trendLabel, counters, applyDecision, undoDecision, splitPropozycje, checkinPatch, eveningBrief, feedbackMsg, checkinMsg, MOODS, WORK, workTotals, workAlarm, workAlarmMsg, breakState, workBreakCfg, SOUNDS_STOP, SOUNDS_END, soundTones, fmtClock, fmtHM, workLine, workBrief, PANEL_CARDS, PANEL_TABS, visibleViews, itemKey, parseHours, fmtHoursInput, MENU_SRC, kalorieRozliczenie, menuChosen, menuTotals, menuNeedsChoice, chooseOption, eatItem, uneatItem, menuTimeline, nowMins, slotGone, menuLeft, eatOther, menuOtherMsg, claudeLink, przegladDoPokazania, przegladPozniej, przegladOtworzyc, przegladPrzyciski, przegladDalej, kzNaZywo, kzPostep, kzWidoczne, kzZyski, kzKamien, kzDni, kzLicznik, kzPasek, kzDoPokazania, kzNoweZadanie, kzDniTekst, kzZadaniaZapis, KZ_STATY, KZ_DZWIEKI, kzDzwiekDnia, kzDzwiekiWlaczone, otherSuggestions, menuPage, menuRecipe, MENU_PAGE, menuLastSlot, menuSuggest, menuSlotForNow, chooseSuggested, menuNeed } from './lib.js';
 import { pantry, toBuy, stateLine, STAN } from './spizarnia.js';
+import { parsujJedzenie, posilkiDoZapisu, sumyOkresu, parsujTrening, makro } from './glos.js';
+import { PRODUKTY } from './produkty-odzywcze.js';
 const sb = window.supabase.createClient('https://ywoqfvlnteejtzhqdpdd.supabase.co', 'sb_publishable_PqZkUBr4bwfeb90TWWylSw_gmH90JLU', { auth: { persistSession: true, autoRefreshToken: true } });
 
 const $ = s => document.querySelector(s);
@@ -1312,6 +1346,7 @@ function renderCheckin() {
   $('#ciWait').classList.toggle('hidden', !sent || !!day.coach_evening || cur !== today);
 }
 function renderJedzenie() {
+  if ($('#gJOkres')) renderGJOkres();
   const k = meals.reduce((a, m) => a + (m.kcal || 0), 0), p = meals.reduce((a, m) => a + (m.protein || 0), 0);
   const kt = day.kcal_target || cfg.kcal_target, pt = day.protein_target || cfg.protein_target;
   $('#kcalSum').textContent = k; $('#protSum').textContent = p; $('#kcalT').textContent = kt; $('#protT').textContent = pt;
@@ -1794,7 +1829,7 @@ $('#obsOk').onclick = async () => {
   if (error) return fail(error);
   o.accepted_at = at; renderObs(); toast('Przeczytane – zostaje w zakładce Asystent');
 };
-function renderAll() { document.querySelectorAll('.talk').forEach(a => { a.href = cfg.claude_url || 'https://claude.ai/projects'; }); renderHeader(); renderDzis(); renderJedzenie(); renderItems(); renderTrening(); renderObs(); renderAsystent(); renderPraca(); renderPrayers(); renderKzStaty(); }
+function renderAll() { document.querySelectorAll('.talk').forEach(a => { a.href = cfg.claude_url || 'https://claude.ai/projects'; }); renderHeader(); renderDzis(); renderJedzenie(); renderItems(); renderTrening(); renderObs(); renderAsystent(); renderPraca(); renderPrayers(); renderKzStaty(); renderGJ(); renderGJOkres(); renderGT(); renderSup(); }
 
 // ---------- events ----------
 // Pola tekstowe: zapis 800 ms po ostatnim znaku i natychmiast przy wyjściu z pola albo schowaniu apki.
@@ -1845,6 +1880,134 @@ document.querySelector('main').addEventListener('touchend', e => {
 $('#coachNight').onclick = () => show('asystent'); $('#coachProps').onclick = () => show('asystent');
 $('#qSearch').oninput = e => { qQuery = e.target.value; renderQuick(); };
 // Ręczny wpis zostaje (decyzja Michała 6.10), choć zwykle kalorie liczy Claude.
+// ---------- Głosem: jedzenie, trening, suplementy (7.12) ----------
+let gMies = [], gJPoz = [], gTPoz = [], gTKlucz = null, sup = [], supDz = [];
+async function loadGlos() {
+  const today = ymd(new Date()), od = addDays(today, -30), odT = addDays(today, -60);
+  const [m, s, d] = await Promise.all([
+    sb.from('meals').select('id,date,kcal,protein,carbs,fat').gte('date', od).lte('date', today),
+    sb.from('suplementy').select('*').order('sort'),
+    sb.from('suplementy_dziennik').select('*').gte('date', odT).order('date', { ascending: false }),
+  ]);
+  gMies = m.data ?? gMies; sup = s.data ?? sup; supDz = d.data ?? supDz;
+}
+const mk = x => x.kcal + ' kcal · B ' + Math.round(x.b) + ' · W ' + Math.round(x.w) + ' · T ' + Math.round(x.t);
+function renderGJ() {
+  const box = $('#gJPrev');
+  if (!gJPoz.length) return box.replaceChildren();
+  const ok = gJPoz.filter(p => !p.problem), sum = k => ok.reduce((a, p) => a + p[k], 0);
+  box.replaceChildren(...gJPoz.map((p, i) => el('div', { class: 'item g-poz' },
+    el('span', { class: 'grow' }, p.produkt ? p.produkt.nazwa : p.tekst, el('span', { class: 'g-src' }, p.produkt ? '„' + p.tekst + '”' : '')),
+    ...(p.problem === 'nie znam' ? [el('span', { class: 'bezkcal' }, 'nie znam – zapiszę do policzenia')] :
+      [el('input', { class: 'g-gram', type: 'number', inputmode: 'decimal', value: p.gramy ?? '', placeholder: 'g', 'aria-label': 'Gramy: ' + p.produkt.nazwa, onchange: e => {
+        const g = parseFloat(e.target.value); gJPoz[i] = g > 0 ? { ...p, problem: null, gramy: g, ...makro(p.produkt, g) } : { ...p, problem: 'podaj gramy' }; renderGJ();
+      } }), el('span', { class: p.problem ? 'bezkcal' : 'muted g-k' }, p.problem ? 'podaj gramy' : p.kcal + ' kcal')]),
+    el('button', { class: 'x', 'aria-label': 'Usuń pozycję', onclick: () => { gJPoz.splice(i, 1); renderGJ(); } }, '×'))),
+    el('p', { class: 'g-sum' }, el('b', {}, mk({ kcal: sum('kcal'), b: sum('b'), w: sum('w'), t: sum('t') })), gJPoz.some(p => p.zgadniete) ? el('span', { class: 'muted' }, ' · sztuki i łyżki to szacunek – popraw gramy') : ''),
+    el('button', { class: 'wide', id: 'gJSave', onclick: zapiszJedzenie }, 'Zapisz posiłek'));
+}
+async function zapiszJedzenie() {
+  if (gJPoz.some(p => p.problem === 'podaj gramy')) return toast('Wpisz gramy przy zaznaczonych pozycjach');
+  const rows = posilkiDoZapisu(gJPoz).map(r => ({ ...r, date: cur, time: mealTime(cur, new Date()) }));
+  const btn = $('#gJSave'); btn.disabled = true;
+  const { data, error } = await sb.from('meals').insert(rows).select(); // jedno żądanie = wszystko albo nic
+  btn.disabled = false;
+  if (error) return fail(error);
+  meals.push(...data); mealDates.add(cur); gMies.push(...data); data.filter(x => x.kcal).forEach(x => mealHist.unshift(x));
+  gJPoz = []; $('#gJTxt').value = ''; renderGJ(); renderJedzenie(); renderDzis();
+  toast('Zapisane: ' + data.reduce((a, x) => a + (x.kcal || 0), 0) + ' kcal', ['Cofnij', async () => {
+    const { error: e } = await sb.from('meals').delete().in('id', data.map(x => x.id)); if (e) return fail(e);
+    const ids = new Set(data.map(x => x.id)); meals = meals.filter(x => !ids.has(x.id)); gMies = gMies.filter(x => !ids.has(x.id)); renderJedzenie(); renderDzis(); toast('Cofnięte');
+  }]);
+}
+function renderGJOkres() {
+  const today = ymd(new Date()), kt = cfg.kcal_target || 2500, pt = cfg.protein_target || 120;
+  const wsz = gMies.filter(m => m.date !== cur).concat(meals), dzis = meals, wt = k => dzis.reduce((a, m) => a + (m[k] ?? 0), 0); // dzień z ekranu zawsze świeży (też wpisy ręczne)
+  const blok = (tyt, od) => {
+    const s = sumyOkresu(wsz, od, today, kt, pt), proc = s.celKcal ? Math.round(s.kcal / s.celKcal * 100) : 0;
+    return el('div', { class: 'g-okres' }, el('h3', {}, tyt),
+      el('div', { class: 'row' }, el('span', { class: 'big' }, String(s.kcal)), el('span', { class: 'muted grow' }, '/ ' + s.celKcal + ' kcal (' + proc + '%)')),
+      el('div', { class: 'bar' }, el('i', { style: 'width:' + Math.min(100, proc) + '%' })),
+      el('div', { class: 'wk-line' }, 'Średnio ' + s.srKcal + ' kcal i ' + s.srB + ' g białka dziennie (cel ' + kt + ' / ' + pt + ')'),
+      el('div', { class: 'wk-line muted' }, 'Dni z wpisami ' + s.dniZWpisami + ' z ' + s.dni + (s.niepelne ? ' · niepełne ' + s.niepelne : '') + (s.bezKalorii ? ' · do policzenia ' + s.bezKalorii : '') + ' · W/T znane w ' + s.pokrycie.w + ' z ' + s.pokrycie.wpisy + ' wpisów'));
+  };
+  $('#gJOkres').replaceChildren(el('h2', {}, 'Tydzień i miesiąc'),
+    el('div', { class: 'wk-line' }, 'Dziś węglowodany ' + wt('carbs') + ' g · tłuszcz ' + wt('fat') + ' g'),
+    blok('Ten tydzień', weekStart(today)), blok('Ostatnie 30 dni', addDays(today, -29)));
+}
+function renderGT() {
+  const box = $('#gTPrev');
+  if (!gTPoz.length) return box.replaceChildren();
+  const zle = gTPoz.some(c => c.problem);
+  box.replaceChildren(...gTPoz.map((c, i) => el('div', { class: 'item g-poz' },
+    el('span', { class: 'grow' }, c.exercise, el('span', { class: 'g-src' }, c.znane ? 'znane ćwiczenie' : 'nowe ćwiczenie')),
+    el('span', { class: c.problem ? 'bezkcal' : 'muted' }, c.problem || c.sets.map(s => (s.kg == null ? '' : fmtKg(s.kg) + '×') + s.reps).join(' · ')),
+    el('button', { class: 'x', 'aria-label': 'Usuń ćwiczenie', onclick: () => { gTPoz.splice(i, 1); renderGT(); } }, '×'))),
+    el('button', { class: 'wide', id: 'gTSave', ...(zle ? { disabled: '' } : {}), onclick: zapiszTrening }, zle ? 'Popraw zaznaczone' : 'Zapisz trening z ' + ymdTxt(cur)));
+}
+const ymdTxt = d => d === ymd(new Date()) ? 'dziś' : dShort(d);
+async function zapiszTrening() {
+  const btn = $('#gTSave'); btn.disabled = true;
+  const { error } = await sb.rpc('trening_glosem', { p_date: cur, p_klucz: gTKlucz, p_cwiczenia: gTPoz.map(c => ({ exercise: c.exercise, sets: c.sets })) });
+  btn.disabled = false;
+  if (error) return fail(error); // klucz zostaje – ponowienie nie zdubluje serii
+  const n = gTPoz.reduce((a, c) => a + c.sets.length, 0);
+  gTPoz = []; gTKlucz = null; $('#gTTxt').value = ''; renderGT();
+  await loadStatic(); renderTrening(); renderDzis(); toast('Zapisane: ' + n + ' serii');
+}
+// Suplementy: aktywne = biorę; „testuje” → po 7 dniach od startu pytanie tygodniowe.
+function renderSup() {
+  $('#supCard').classList.toggle('hidden', !sup.length);
+  if (!sup.length) return;
+  const today = ymd(new Date()), akt = sup.filter(s => s.aktywny), wpis = (sid, r = 'dzien') => supDz.find(d => d.date === cur && d.suplement_id === sid && d.rodzaj === r);
+  const zapisz = async (row, sid) => {
+    const old = supDz.find(d => d.date === cur && d.rodzaj === row.rodzaj && d.suplement_id === sid);
+    const q = old ? sb.from('suplementy_dziennik').update(row).eq('id', old.id).select().single() : sb.from('suplementy_dziennik').insert({ date: cur, suplement_id: sid, ...row }).select().single();
+    const { data, error } = await q; if (error) return fail(error);
+    supDz = [data, ...supDz.filter(d => d.id !== data.id)]; renderSup();
+  };
+  const ch = (opts, val, f) => el('div', { class: 'chips' }, ...opts.map(([v, l]) => el('button', { class: val === v ? 'on' : '', 'aria-pressed': String(val === v), onclick: e => { [...e.currentTarget.parentNode.children].forEach(b => { b.classList.toggle('on', b === e.currentTarget); b.setAttribute('aria-pressed', String(b === e.currentTarget)); }); f(v); } }, l)));
+  const ocena = wpis(null);
+  $('#supDzis').replaceChildren(...(akt.length ? [
+    el('p', { class: 'kd-q' }, 'Wziąłeś dziś?'),
+    ...akt.map(s => el('div', { class: 'item' }, el('span', { class: 'grow' }, s.nazwa, el('span', { class: 'g-src' }, s.pora || '')), ch([[true, 'Tak'], [false, 'Nie']], wpis(s.id)?.wziety, v => zapisz({ rodzaj: 'dzien', wziety: v }, s.id)))),
+    el('p', { class: 'kd-q', style: 'margin-top:10px' }, 'Jak się dziś czujesz?'),
+    ch(MOODS.map(([v, l]) => [v, v + ' ' + l]), ocena?.ocena, v => zapisz({ rodzaj: 'dzien', ocena: v }, null))]
+    : [el('p', { class: 'muted' }, 'Nic nie bierzesz. Otwórz kartę suplementu i kliknij „Biorę od dziś”.')]));
+  // Tydzień: dla każdego aktywnego, gdy minęło 7 dni od startu albo od ostatniej oceny.
+  const doOceny = akt.filter(s => { const ost = supDz.find(d => d.suplement_id === s.id && d.rodzaj === 'tydzien'); const od = ost?.date || s.od; return od && addDays(od, 7) <= today && ost?.date !== cur; });
+  $('#supTydz').replaceChildren(...doOceny.map(s => {
+    const st = { dziala: null, skutki: '' };
+    return el('div', { class: 'g-tydz' }, el('p', { class: 'kd-q' }, s.nazwa + ' – tydzień minął'),
+      el('p', { class: 'muted' }, 'Obserwuj: ' + (s.obserwuj || '–')),
+      el('p', {}, 'Działa na to, pod co bierzesz?'), ch([['tak', 'Tak'], ['nie_wiem', 'Nie wiem'], ['nie', 'Nie']], null, v => { st.dziala = v; }),
+      el('input', { placeholder: 'Skutki uboczne (puste = brak)', 'aria-label': 'Skutki uboczne: ' + s.nazwa, oninput: e => { st.skutki = e.target.value; } }),
+      el('div', { class: 'chips', style: 'margin-top:8px' }, ...[['zostaje', 'Zostaje'], ['odstawiam', 'Odstawiam'], ['testuje', 'Testuję dalej']].map(([v, l]) => el('button', { onclick: async () => {
+        if (!st.dziala) return toast('Najpierw: działa?');
+        const { error } = await sb.from('suplementy').update({ decyzja: v, aktywny: v !== 'odstawiam' }).eq('id', s.id); if (error) return fail(error);
+        Object.assign(s, { decyzja: v, aktywny: v !== 'odstawiam' });
+        await zapisz({ rodzaj: 'tydzien', dziala: st.dziala, skutki: st.skutki.trim() || null, decyzja: v }, s.id);
+      } }, l))));
+  }));
+  $('#supN').textContent = '· ' + sup.length;
+  const DEC = { czeka: 'nie biorę', testuje: 'testuję', zostaje: 'zostaje', odstawiam: 'odstawione' };
+  $('#supLista').replaceChildren(...sup.map(s => wkCard('sup:' + s.id, el('summary', {}, el('span', {}, s.nazwa), el('span', { class: 'wk-when' }, DEC[s.decyzja] + (s.aktywny && s.od ? ' od ' + dShort(s.od) : ''))),
+    el('div', { class: 'wk-body g-karta' },
+      ...[['Po co', s.po_co], ['Siła dowodów', s.dowody], ['Skutki uboczne', s.skutki], ['Uwaga', s.uwaga], ['Co obserwować', s.obserwuj], ['Pora', s.pora]].filter(([, v]) => v).map(([k, v]) => el('p', {}, el('b', {}, k + ': '), v)),
+      el('p', { class: 'muted' }, 'Źródła: ', ...(s.zrodla || []).flatMap((u, i) => [i ? ', ' : '', el('a', { href: u, target: '_blank', rel: 'noopener' }, new URL(u).hostname.replace('www.', ''))])),
+      ...supDz.filter(d => d.suplement_id === s.id && d.rodzaj === 'tydzien').slice(0, 4).map(d => el('p', { class: 'muted' }, dShort(d.date) + ': działa ' + ({ tak: 'tak', nie: 'nie', nie_wiem: '?' })[d.dziala] + (d.skutki ? ' · skutki: ' + d.skutki : '') + ' → ' + d.decyzja)),
+      el('button', { class: 'ghost', onclick: async () => {
+        const patch = s.aktywny ? { aktywny: false, decyzja: 'odstawiam' } : { aktywny: true, od: today, decyzja: 'testuje' };
+        const { error } = await sb.from('suplementy').update(patch).eq('id', s.id); if (error) return fail(error);
+        Object.assign(s, patch); renderSup();
+      } }, s.aktywny ? 'Odstawiam' : 'Biorę od dziś')))));
+}
+$('#gJGo').onclick = () => { gJPoz = parsujJedzenie($('#gJTxt').value, PRODUKTY); if (!gJPoz.length) toast('Napisz albo podyktuj, co zjadłeś'); renderGJ(); };
+$('#gTGo').onclick = () => {
+  const znane = [...new Set(workouts.flatMap(w => (w.workout_sets || []).map(s => s.exercise)).concat(plans.flatMap(p => (p.exercises || []).map(e => e.name))))];
+  gTPoz = parsujTrening($('#gTTxt').value, znane); gTKlucz = crypto.randomUUID();
+  if (!gTPoz.length) toast('Napisz albo podyktuj trening'); renderGT();
+};
 $('#mAdd').onclick = async () => { await addMeal($('#mName').value.trim(), +$('#mKcal').value, +$('#mProt').value); $('#mName').value = $('#mKcal').value = $('#mProt').value = ''; mAddTxt(); };
 // Przycisk mówi wynik: „Dodaj – zostanie 750 kcal” (liczone na bieżąco z wpisanych kalorii).
 function mAddTxt() {
@@ -1936,7 +2099,7 @@ async function start() {
   }
   uid = session.user.id; localStorage.setItem(BYLO_KONTO, '1');
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
-  await Promise.all([loadDay(), loadStatic(), loadHistory(), loadPrzeglad(), loadKuznia()]); lastLoad = Date.now();
+  await Promise.all([loadDay(), loadStatic(), loadHistory(), loadPrzeglad(), loadKuznia(), loadGlos()]); lastLoad = Date.now();
   renderAll(); show(view);
   if (cfgState === 'nowy' || (cfgState === 'jest' && !cfg.onboarded)) { // pierwsze wejście nowej osoby; przy błędzie wczytania – nie
     const szkic = JSON.parse(localStorage.getItem(SZKIC) || 'null');
@@ -2858,7 +3021,7 @@ async function refresh(force) {
   if (!force && (Date.now() - lastLoad < 15000 || document.activeElement?.matches('input,textarea'))) return;
   lastLoad = Date.now();
   cur = dayOnResume(cur, followToday, new Date());
-  await Promise.all([loadDay(), loadStatic(), loadHistory(), loadPrzeglad(), loadKuznia()]); renderAll(); pgCheck(); // bez show(): nie przewija na górę
+  await Promise.all([loadDay(), loadStatic(), loadHistory(), loadPrzeglad(), loadKuznia(), loadGlos()]); renderAll(); pgCheck(); // bez show(): nie przewija na górę
   for (const k of ['stop', 'end']) if (wb()['custom_' + k] && !customBuf[k]) loadCustom(k);
   checkAlarm(); checkBreakSounds(); // powrót z tła: godzina mogła minąć, gdy zegar stał
 }

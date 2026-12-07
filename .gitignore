@@ -4,3 +4,6 @@ HANDOFF.md
 # Podgląd: zrzuty wynikowe i dane testowe (mogą zawierać dane prywatne)
 tools/podglad/zrzuty/
 tools/podglad/dane-*.json
+
+# Surowe pobrania USDA (15 MB) – odtwarzalne skryptem tools/produkty/buduj.py
+tools/produkty/usda-surowe/

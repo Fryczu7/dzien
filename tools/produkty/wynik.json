@@ -1,0 +1,713 @@
+[
+{
+"nazwa": "pierś z kurczaka",
+"r": [
+"kurczak",
+"kurczaka",
+"pierś",
+"piersi",
+"filet"
+],
+"szt": 150,
+"kcal": 112,
+"b": 22.5,
+"w": 0.0,
+"t": 1.9,
+"fdc": 2646170,
+"opis": "Chicken, breast, boneless, skinless, raw"
+},
+{
+"nazwa": "indyk mielony",
+"r": [
+"indyk",
+"indyka"
+],
+"kcal": 148,
+"b": 19.7,
+"w": 0.0,
+"t": 7.7,
+"fdc": 171505,
+"opis": "Turkey, Ground, raw"
+},
+{
+"nazwa": "wołowina mielona",
+"r": [
+"wołowin",
+"mielon"
+],
+"kcal": 190,
+"b": 18.2,
+"w": 0.0,
+"t": 12.8,
+"fdc": 2514743,
+"opis": "Beef, ground, 90% lean meat / 10% fat, raw"
+},
+{
+"nazwa": "schab",
+"r": [
+"schab",
+"wieprzow",
+"polędwiczk"
+],
+"kcal": 174,
+"b": 21.1,
+"w": 0.0,
+"t": 9.5,
+"fdc": 2646168,
+"opis": "Pork, loin, boneless, raw"
+},
+{
+"nazwa": "jajko",
+"r": [
+"jaj",
+"jajek",
+"jajecznic"
+],
+"szt": 50,
+"kcal": 148,
+"b": 12.4,
+"w": 1.0,
+"t": 10.0,
+"fdc": 748967,
+"opis": "Eggs, Grade A, Large, egg whole"
+},
+{
+"nazwa": "mleko",
+"r": [
+"mleko",
+"mleka"
+],
+"ml": 1.03,
+"kcal": 60,
+"b": 3.3,
+"w": 4.6,
+"t": 3.2,
+"fdc": 746782,
+"opis": "Milk, whole, 3.25% milkfat, with added vitamin D"
+},
+{
+"nazwa": "jogurt naturalny",
+"r": [
+"jogurt"
+],
+"szt": 150,
+"ml": 1.03,
+"kcal": 77,
+"b": 3.8,
+"w": 5.6,
+"t": 4.5,
+"fdc": 2259793,
+"opis": "Yogurt, plain, whole milk"
+},
+{
+"nazwa": "jogurt grecki",
+"r": [
+"grecki",
+"greckiego"
+],
+"szt": 150,
+"kcal": 94,
+"b": 8.8,
+"w": 4.8,
+"t": 4.4,
+"fdc": 2259794,
+"opis": "Yogurt, Greek, plain, whole milk"
+},
+{
+"nazwa": "skyr",
+"r": [
+"skyr"
+],
+"szt": 150,
+"kcal": 61,
+"b": 10.3,
+"w": 3.6,
+"t": 0.4,
+"fdc": 330137,
+"opis": "Yogurt, Greek, plain, nonfat"
+},
+{
+"nazwa": "serek wiejski",
+"r": [
+"wiejski",
+"cottage"
+],
+"szt": 200,
+"kcal": 105,
+"b": 11.6,
+"w": 4.6,
+"t": 4.2,
+"fdc": 2346384,
+"opis": "Cottage cheese, full fat, large or small curd"
+},
+{
+"nazwa": "ser żółty",
+"r": [
+"ser żółty",
+"sera żółtego",
+"żółtego",
+"gouda",
+"cheddar"
+],
+"szt": 15,
+"kcal": 408,
+"b": 23.3,
+"w": 2.4,
+"t": 34.0,
+"fdc": 328637,
+"opis": "Cheese, cheddar"
+},
+{
+"nazwa": "mozzarella",
+"r": [
+"mozzarell"
+],
+"szt": 125,
+"kcal": 298,
+"b": 23.7,
+"w": 4.4,
+"t": 20.4,
+"fdc": 329370,
+"opis": "Cheese, mozzarella, low moisture, part-skim"
+},
+{
+"nazwa": "feta",
+"r": [
+"feta",
+"fety"
+],
+"szt": 30,
+"kcal": 273,
+"b": 19.7,
+"w": 5.6,
+"t": 19.1,
+"fdc": 2259796,
+"opis": "Cheese, feta, whole milk, crumbled"
+},
+{
+"nazwa": "ricotta",
+"r": [
+"ricott",
+"twaróg",
+"twarogu",
+"twarożek"
+],
+"kcal": 157,
+"b": 7.8,
+"w": 6.9,
+"t": 11.0,
+"fdc": 746766,
+"opis": "Cheese, ricotta, whole milk"
+},
+{
+"nazwa": "masło",
+"r": [
+"masło",
+"masła",
+"masłem"
+],
+"szt": 10,
+"kcal": 717,
+"b": 0.8,
+"w": 0.1,
+"t": 81.1,
+"fdc": 173410,
+"opis": "Butter, salted"
+},
+{
+"nazwa": "śmietana",
+"r": [
+"śmietan"
+],
+"ml": 1.0,
+"kcal": 193,
+"b": 3.1,
+"w": 5.6,
+"t": 18.0,
+"fdc": 2346387,
+"opis": "Cream, sour, full fat"
+},
+{
+"nazwa": "oliwa",
+"r": [
+"oliw",
+"olej"
+],
+"szt": 10,
+"ml": 0.92,
+"kcal": 884,
+"b": 0.0,
+"w": 0.0,
+"t": 100,
+"fdc": 171413,
+"opis": "Oil, olive, salad or cooking"
+},
+{
+"nazwa": "makaron (suchy)",
+"r": [
+"suchego makaronu",
+"makaronu suchego",
+"suchy makaron"
+],
+"kcal": 371,
+"b": 15.1,
+"w": 73.5,
+"t": 1.9,
+"fdc": 2758998,
+"opis": "Pasta, dry, enriched, spaghetti"
+},
+{
+"nazwa": "płatki owsiane",
+"r": [
+"owsian",
+"owsianka",
+"płatk"
+],
+"szt": 50,
+"kcal": 379,
+"b": 13.5,
+"w": 68.7,
+"t": 5.9,
+"fdc": 2346396,
+"opis": "Oats, whole grain, rolled, old fashioned"
+},
+{
+"nazwa": "chleb pszenny",
+"r": [
+"chleb",
+"chleba",
+"bułk",
+"bułek",
+"tost"
+],
+"szt": 35,
+"kcal": 263,
+"b": 9.5,
+"w": 50.0,
+"t": 2.8,
+"fdc": 2758993,
+"opis": "Bread, white, commercial"
+},
+{
+"nazwa": "chleb pełnoziarnisty",
+"r": [
+"pełnoziarnist",
+"razow"
+],
+"szt": 35,
+"kcal": 261,
+"b": 12.9,
+"w": 44.5,
+"t": 3.5,
+"fdc": 2758994,
+"opis": "Bread, 100% whole wheat, commercial"
+},
+{
+"nazwa": "ziemniaki",
+"r": [
+"ziemniak",
+"ziemniaków",
+"kartof"
+],
+"szt": 150,
+"kcal": 81,
+"b": 2.3,
+"w": 17.8,
+"t": 0.4,
+"fdc": 2346401,
+"opis": "Potatoes, russet, without skin, raw"
+},
+{
+"nazwa": "banan",
+"r": [
+"banan"
+],
+"szt": 120,
+"kcal": 97,
+"b": 0.7,
+"w": 23.0,
+"t": 0.3,
+"fdc": 1105314,
+"opis": "Bananas, ripe and slightly ripe, raw"
+},
+{
+"nazwa": "jabłko",
+"r": [
+"jabł"
+],
+"szt": 180,
+"kcal": 55,
+"b": 0.1,
+"w": 14.8,
+"t": 0.1,
+"fdc": 1750341,
+"opis": "Apples, gala, with skin, raw"
+},
+{
+"nazwa": "pomarańcza",
+"r": [
+"pomarańcz"
+],
+"szt": 180,
+"kcal": 47,
+"b": 0.9,
+"w": 11.8,
+"t": 0.1,
+"fdc": 746771,
+"opis": "Oranges, raw, navels"
+},
+{
+"nazwa": "truskawki",
+"r": [
+"truskaw"
+],
+"kcal": 33,
+"b": 0.6,
+"w": 8.0,
+"t": 0.2,
+"fdc": 2346409,
+"opis": "Strawberries, raw"
+},
+{
+"nazwa": "borówki",
+"r": [
+"borówk",
+"jagod"
+],
+"kcal": 57,
+"b": 0.7,
+"w": 14.6,
+"t": 0.3,
+"fdc": 2346411,
+"opis": "Blueberries, raw"
+},
+{
+"nazwa": "pomidor",
+"r": [
+"pomidor"
+],
+"szt": 120,
+"kcal": 27,
+"b": 0.8,
+"w": 5.5,
+"t": 0.6,
+"fdc": 321360,
+"opis": "Tomatoes, grape, raw"
+},
+{
+"nazwa": "ogórek",
+"r": [
+"ogór"
+],
+"szt": 150,
+"kcal": 14,
+"b": 0.6,
+"w": 3.0,
+"t": 0.2,
+"fdc": 2346406,
+"opis": "Cucumber, with peel, raw"
+},
+{
+"nazwa": "papryka",
+"r": [
+"papryk"
+],
+"szt": 150,
+"kcal": 27,
+"b": 0.9,
+"w": 6.7,
+"t": 0.1,
+"fdc": 2258590,
+"opis": "Peppers, bell, red, raw"
+},
+{
+"nazwa": "brokuł",
+"r": [
+"brokuł"
+],
+"kcal": 31,
+"b": 2.6,
+"w": 6.3,
+"t": 0.3,
+"fdc": 747447,
+"opis": "Broccoli, raw"
+},
+{
+"nazwa": "marchewka",
+"r": [
+"marchew",
+"marchewk"
+],
+"szt": 70,
+"kcal": 45,
+"b": 0.9,
+"w": 10.3,
+"t": 0.4,
+"fdc": 2258586,
+"opis": "Carrots, mature, raw"
+},
+{
+"nazwa": "cebula",
+"r": [
+"cebul"
+],
+"szt": 100,
+"kcal": 38,
+"b": 0.8,
+"w": 8.6,
+"t": 0.1,
+"fdc": 790646,
+"opis": "Onions, yellow, raw"
+},
+{
+"nazwa": "sałata",
+"r": [
+"sałat"
+],
+"kcal": 17,
+"b": 1.2,
+"w": 3.2,
+"t": 0.3,
+"fdc": 746769,
+"opis": "Lettuce, cos or romaine, raw"
+},
+{
+"nazwa": "szpinak",
+"r": [
+"szpinak"
+],
+"kcal": 23,
+"b": 2.9,
+"w": 3.6,
+"t": 0.4,
+"fdc": 168462,
+"opis": "Spinach, raw"
+},
+{
+"nazwa": "łosoś",
+"r": [
+"łoso",
+"łososia"
+],
+"szt": 125,
+"kcal": 203,
+"b": 20.3,
+"w": 0.0,
+"t": 13.1,
+"fdc": 2684441,
+"opis": "Fish, salmon, Atlantic, farm raised, raw"
+},
+{
+"nazwa": "dorsz / mintaj",
+"r": [
+"dorsz",
+"mintaj",
+"ryb"
+],
+"szt": 120,
+"kcal": 78,
+"b": 17.3,
+"w": 0.1,
+"t": 1.0,
+"fdc": 2768188,
+"opis": "Alaska Pollock, raw"
+},
+{
+"nazwa": "soczewica (sucha)",
+"r": [
+"soczewic"
+],
+"kcal": 351,
+"b": 23.6,
+"w": 62.2,
+"t": 1.9,
+"fdc": 2644283,
+"opis": "Lentils, dry"
+},
+{
+"nazwa": "orzechy włoskie",
+"r": [
+"orzech",
+"orzechów"
+],
+"kcal": 679,
+"b": 14.6,
+"w": 10.9,
+"t": 69.7,
+"fdc": 2346394,
+"opis": "Nuts, walnuts, English, halves, raw"
+},
+{
+"nazwa": "migdały",
+"r": [
+"migdał"
+],
+"kcal": 584,
+"b": 21.5,
+"w": 20.0,
+"t": 51.1,
+"fdc": 2346393,
+"opis": "Nuts, almonds, whole, raw"
+},
+{
+"nazwa": "masło orzechowe",
+"r": [
+"masło orzechowe",
+"masła orzechowego",
+"orzechowe"
+],
+"szt": 15,
+"kcal": 589,
+"b": 24.0,
+"w": 22.7,
+"t": 49.4,
+"fdc": 2262072,
+"opis": "Peanut butter, creamy"
+},
+{
+"nazwa": "awokado",
+"r": [
+"awokado"
+],
+"szt": 150,
+"kcal": 206,
+"b": 1.8,
+"w": 8.3,
+"t": 20.3,
+"fdc": 2710824,
+"opis": "Avocado, Hass, peeled, raw"
+},
+{
+"nazwa": "miód",
+"r": [
+"miód",
+"miodu",
+"miodem"
+],
+"szt": 12,
+"kcal": 304,
+"b": 0.3,
+"w": 82.4,
+"t": 0.0,
+"fdc": 169640,
+"opis": "Honey"
+},
+{
+"nazwa": "hummus",
+"r": [
+"hummus"
+],
+"kcal": 229,
+"b": 7.3,
+"w": 14.9,
+"t": 17.1,
+"fdc": 321358,
+"opis": "Hummus, commercial"
+},
+{
+"nazwa": "ryż (ugotowany)",
+"r": [
+"ryż",
+"ryżu"
+],
+"kcal": 130,
+"b": 2.7,
+"w": 28.2,
+"t": 0.3,
+"fdc": 168878,
+"opis": "Rice, white, long-grain, regular, enriched, cooked"
+},
+{
+"nazwa": "makaron (ugotowany)",
+"r": [
+"makaron",
+"spaghetti"
+],
+"kcal": 158,
+"b": 5.8,
+"w": 30.9,
+"t": 0.9,
+"fdc": 169737,
+"opis": "Pasta, cooked, enriched, without added salt"
+},
+{
+"nazwa": "tuńczyk w wodzie",
+"r": [
+"tuńczyk"
+],
+"szt": 120,
+"kcal": 116,
+"b": 25.5,
+"w": 0.0,
+"t": 0.8,
+"fdc": 171986,
+"opis": "Fish, tuna, light, canned in water, without salt, drained solids"
+},
+{
+"nazwa": "kefir",
+"r": [
+"kefir"
+],
+"ml": 1.03,
+"szt": 400,
+"kcal": 43,
+"b": 3.8,
+"w": 4.8,
+"t": 1.0,
+"fdc": 170904,
+"opis": "Kefir, lowfat, plain, LIFEWAY"
+},
+{
+"nazwa": "kasza gryczana (ugotowana)",
+"r": [
+"kasz",
+"gryczan"
+],
+"kcal": 92,
+"b": 3.4,
+"w": 19.9,
+"t": 0.6,
+"fdc": 170686,
+"opis": "Buckwheat groats, roasted, cooked"
+},
+{
+"nazwa": "chleb żytni",
+"r": [
+"żytni",
+"żytniego"
+],
+"szt": 35,
+"kcal": 259,
+"b": 8.5,
+"w": 48.3,
+"t": 3.3,
+"fdc": 172684,
+"opis": "Bread, rye"
+},
+{
+"nazwa": "ciecierzyca (ugotowana)",
+"r": [
+"ciecierzyc"
+],
+"kcal": 164,
+"b": 8.9,
+"w": 27.4,
+"t": 2.6,
+"fdc": 173799,
+"opis": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, with salt"
+},
+{
+"nazwa": "szynka",
+"r": [
+"szynk",
+"wędlin"
+],
+"szt": 15,
+"kcal": 164,
+"b": 16.6,
+"w": 3.6,
+"t": 8.8,
+"fdc": 173864,
+"opis": "Ham, sliced, regular (approximately 11% fat)"
+}
+]

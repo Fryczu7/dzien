@@ -1,0 +1,476 @@
+[
+{
+"nazwa": "pierś z kurczaka",
+"r": [
+"kurczak",
+"kurczaka",
+"pierś",
+"piersi",
+"filet"
+],
+"usda": "chicken, breast, boneless, skinless, raw",
+"szt": 150
+},
+{
+"nazwa": "indyk mielony",
+"r": [
+"indyk",
+"indyka"
+],
+"usda": "turkey, ground, 93% lean, 7% fat, raw",
+"fdc": 171505
+},
+{
+"nazwa": "wołowina mielona",
+"r": [
+"wołowin",
+"mielon"
+],
+"usda": "beef, ground, 90% lean"
+},
+{
+"nazwa": "schab",
+"r": [
+"schab",
+"wieprzow",
+"polędwiczk"
+],
+"usda": "pork, loin, boneless, raw"
+},
+{
+"nazwa": "jajko",
+"r": [
+"jaj",
+"jajek",
+"jajecznic"
+],
+"usda": "eggs, grade a, large, egg whole",
+"szt": 50
+},
+{
+"nazwa": "mleko",
+"r": [
+"mleko",
+"mleka"
+],
+"usda": "milk, whole, 3.25%",
+"ml": 1.03
+},
+{
+"nazwa": "jogurt naturalny",
+"r": [
+"jogurt"
+],
+"usda": "yogurt, plain, whole milk",
+"szt": 150,
+"ml": 1.03
+},
+{
+"nazwa": "jogurt grecki",
+"r": [
+"jogurt grecki",
+"jogurtu greckiego",
+"grecki",
+"greckiego"
+],
+"usda": "yogurt, greek, plain, whole milk",
+"szt": 150
+},
+{
+"nazwa": "skyr",
+"r": [
+"skyr"
+],
+"usda": "yogurt, greek, plain, nonfat",
+"szt": 150
+},
+{
+"nazwa": "serek wiejski",
+"r": [
+"serek wiejski",
+"serka wiejskiego",
+"wiejski",
+"wiejskiego",
+"cottage"
+],
+"usda": "cottage cheese, full fat",
+"szt": 200
+},
+{
+"nazwa": "ser żółty",
+"r": [
+"ser żółty",
+"sera żółtego",
+"żółtego",
+"gouda",
+"cheddar"
+],
+"usda": "cheese, cheddar",
+"szt": 15
+},
+{
+"nazwa": "mozzarella",
+"r": [
+"mozzarell"
+],
+"usda": "cheese, mozzarella, low moisture",
+"szt": 125
+},
+{
+"nazwa": "feta",
+"r": [
+"feta",
+"fety"
+],
+"usda": "cheese, feta",
+"szt": 30
+},
+{
+"nazwa": "ricotta",
+"r": [
+"ricott",
+"twaróg",
+"twarogu",
+"twarożek"
+],
+"usda": "cheese, ricotta, whole milk"
+},
+{
+"nazwa": "masło",
+"r": [
+"masło",
+"masła",
+"masłem"
+],
+"usda": "butter, stick, salted",
+"szt": 10,
+"fdc": 173410
+},
+{
+"nazwa": "śmietana",
+"r": [
+"śmietan"
+],
+"usda": "cream, sour, full fat",
+"ml": 1.0
+},
+{
+"nazwa": "oliwa",
+"r": [
+"oliw",
+"olej"
+],
+"usda": "oil, olive, extra virgin",
+"szt": 10,
+"ml": 0.92,
+"fdc": 171413
+},
+{
+"nazwa": "makaron (suchy)",
+"r": [
+"suchego makaronu",
+"makaronu suchego",
+"suchy makaron",
+"makaron suchy"
+],
+"usda": "pasta, dry, enriched, spaghetti"
+},
+{
+"nazwa": "płatki owsiane",
+"r": [
+"owsian",
+"owsianka",
+"płatk"
+],
+"usda": "oats, whole grain, rolled",
+"szt": 50
+},
+{
+"nazwa": "chleb pszenny",
+"r": [
+"chleb",
+"chleba",
+"bułk",
+"bułek",
+"tost"
+],
+"usda": "bread, white, commercial",
+"szt": 35
+},
+{
+"nazwa": "chleb pełnoziarnisty",
+"r": [
+"chleb pełnoziarnisty",
+"chleba pełnoziarnistego",
+"pełnoziarnist",
+"razow"
+],
+"usda": "bread, 100% whole wheat",
+"szt": 35
+},
+{
+"nazwa": "ziemniaki",
+"r": [
+"ziemniak",
+"ziemniaków",
+"kartof"
+],
+"usda": "potatoes, russet, without skin, raw",
+"szt": 150
+},
+{
+"nazwa": "banan",
+"r": [
+"banan"
+],
+"usda": "bananas, ripe and slightly ripe, raw",
+"szt": 120
+},
+{
+"nazwa": "jabłko",
+"r": [
+"jabł"
+],
+"usda": "apples, gala, with skin, raw",
+"szt": 180
+},
+{
+"nazwa": "pomarańcza",
+"r": [
+"pomarańcz"
+],
+"usda": "oranges, raw, navels",
+"szt": 180
+},
+{
+"nazwa": "truskawki",
+"r": [
+"truskaw"
+],
+"usda": "strawberries, raw"
+},
+{
+"nazwa": "borówki",
+"r": [
+"borówk",
+"jagod"
+],
+"usda": "blueberries, raw"
+},
+{
+"nazwa": "pomidor",
+"r": [
+"pomidor"
+],
+"usda": "tomatoes, grape, raw",
+"szt": 120
+},
+{
+"nazwa": "ogórek",
+"r": [
+"ogór"
+],
+"usda": "cucumber",
+"szt": 150
+},
+{
+"nazwa": "papryka",
+"r": [
+"papryk"
+],
+"usda": "peppers, bell, red, raw",
+"szt": 150
+},
+{
+"nazwa": "brokuł",
+"r": [
+"brokuł"
+],
+"usda": "broccoli, raw"
+},
+{
+"nazwa": "marchewka",
+"r": [
+"marchew",
+"marchewk"
+],
+"usda": "carrots, mature, raw",
+"szt": 70
+},
+{
+"nazwa": "cebula",
+"r": [
+"cebul"
+],
+"usda": "onions, yellow, raw",
+"szt": 100
+},
+{
+"nazwa": "sałata",
+"r": [
+"sałat"
+],
+"usda": "lettuce"
+},
+{
+"nazwa": "szpinak",
+"r": [
+"szpinak"
+],
+"usda": "spinach, mature, raw",
+"fdc": 168462
+},
+{
+"nazwa": "łosoś",
+"r": [
+"łoso",
+"łososia"
+],
+"usda": "salmon, atlantic, farm raised, raw",
+"szt": 125
+},
+{
+"nazwa": "dorsz / mintaj",
+"r": [
+"dorsz",
+"mintaj",
+"ryb"
+],
+"usda": "alaska pollock, raw",
+"szt": 120
+},
+{
+"nazwa": "soczewica (sucha)",
+"r": [
+"soczewic"
+],
+"usda": "lentils"
+},
+{
+"nazwa": "orzechy włoskie",
+"r": [
+"orzech",
+"orzechów"
+],
+"usda": "nuts, walnuts, english, halves, raw"
+},
+{
+"nazwa": "migdały",
+"r": [
+"migdał"
+],
+"usda": "nuts, almonds, whole, raw"
+},
+{
+"nazwa": "masło orzechowe",
+"r": [
+"masło orzechowe",
+"masła orzechowego",
+"orzechowe"
+],
+"usda": "peanut butter, creamy",
+"szt": 15
+},
+{
+"nazwa": "awokado",
+"r": [
+"awokado"
+],
+"usda": "avocado",
+"szt": 150
+},
+{
+"nazwa": "miód",
+"r": [
+"miód",
+"miodu",
+"miodem"
+],
+"usda": "honey",
+"szt": 12,
+"fdc": 169640
+},
+{
+"nazwa": "hummus",
+"r": [
+"hummus"
+],
+"usda": "hummus, commercial"
+},
+{
+"nazwa": "ryż (ugotowany)",
+"r": [
+"ryż",
+"ryżu"
+],
+"fdc": 168878,
+"usda": "-"
+},
+{
+"nazwa": "makaron (ugotowany)",
+"r": [
+"makaron",
+"spaghetti"
+],
+"fdc": 169737,
+"usda": "-"
+},
+{
+"nazwa": "tuńczyk w wodzie",
+"r": [
+"tuńczyk"
+],
+"fdc": 171986,
+"usda": "-",
+"szt": 120
+},
+{
+"nazwa": "kefir",
+"r": [
+"kefir"
+],
+"fdc": 170904,
+"usda": "-",
+"ml": 1.03,
+"szt": 400
+},
+{
+"nazwa": "kasza gryczana (ugotowana)",
+"r": [
+"kasz",
+"gryczan"
+],
+"fdc": 170686,
+"usda": "-"
+},
+{
+"nazwa": "chleb żytni",
+"r": [
+"chleb żytni",
+"chleba żytniego",
+"żytni",
+"żytniego"
+],
+"fdc": 172684,
+"usda": "-",
+"szt": 35
+},
+{
+"nazwa": "ciecierzyca (ugotowana)",
+"r": [
+"ciecierzyc"
+],
+"fdc": 173799,
+"usda": "-"
+},
+{
+"nazwa": "szynka",
+"r": [
+"szynk",
+"wędlin"
+],
+"fdc": 173864,
+"usda": "-",
+"szt": 15
+}
+]

@@ -12,6 +12,23 @@
 <script>
   // ?gosc – nowa osoba bez konta: start gościa, po „logowaniu” ustawienia jeszcze nieustawione (onboarded = false).
   if (location.search.includes('gosc')) { window.__ATRAPA_BEZ_SESJI = true; window.__ATRAPA_DANE = { settings: [{ onboarded: false }] }; }
+  // ?glos – przykładowe suplementy (dane zmyślone) + atrapa funkcji trening_glosem (dopisuje trening i serie w pamięci).
+  if (location.search.includes('glos')) {
+    const d = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+    window.__ATRAPA_DANE = {
+      suplementy: [
+        { id: 's1', nazwa: 'Witamina D3', pora: 'rano', po_co: 'Uzupełnia niedobór witaminy D.', dowody: 'słabe bez niedoboru', skutki: 'Przy nadmiarze: za dużo wapnia w moczu.', uwaga: 'Górny limit EFSA: 100 µg dziennie.', obserwuj: 'Poziom 25(OH)D raz na kilka miesięcy.', zrodla: ['https://pubmed.ncbi.nlm.nih.gov/37560437/'], aktywny: true, od: d(-20), decyzja: 'testuje', sort: 0 },
+        { id: 's2', nazwa: 'Omega-3', pora: 'rano', po_co: 'Obniża trójglicerydy.', dowody: 'mocne (trójglicerydy)', skutki: 'Odbijanie rybą, zgaga.', uwaga: '', obserwuj: 'Żołądek: zgaga i odbijanie.', zrodla: ['https://www.nccih.nih.gov/health/omega3-supplements-what-you-need-to-know'], aktywny: true, od: d(-8), decyzja: 'testuje', sort: 1 },
+        { id: 's3', nazwa: 'Kreatyna', pora: 'dowolnie', po_co: 'Przykład z podglądu.', dowody: '–', skutki: '–', uwaga: '', obserwuj: 'Siła na treningu.', zrodla: [], aktywny: false, od: null, decyzja: 'czeka', sort: 2 }],
+      suplementy_dziennik: [{ id: 'dz1', date: d(-13), suplement_id: 's1', rodzaj: 'tydzien', dziala: 'nie_wiem', skutki: null, decyzja: 'testuje' }],
+      __rpc: { trening_glosem: (a, dane) => {
+        const w = { id: 'w' + Date.now(), date: a.p_date, name: 'Siłownia', kind: 'silownia', status: 'zrobiony', notes: 'zapisane głosem', created_at: new Date().toISOString() };
+        (dane.workouts ||= []).push(w);
+        for (const c of a.p_cwiczenia) c.sets.forEach((s, i) => (dane.workout_sets ||= []).push({ id: w.id + c.exercise + i, workout_id: w.id, exercise: c.exercise, set_no: i + 1, kg: s.kg, reps: s.reps, warmup: false }));
+        return w.id;
+      } },
+    };
+  }
 </script>
 <script src="atrapa-bazy.js"></script>
 <script>
