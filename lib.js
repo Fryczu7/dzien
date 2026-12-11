@@ -451,22 +451,18 @@ export const MENU_SRC = { jak_ostatnio: 'jak ostatnio', z_planu: 'z planu', nowe
 export const menuChosen = s => typeof s?.chosen === 'number' && s.options?.[s.chosen] ? s.options[s.chosen] : null;
 const minsOf = t => { const m = String(t || '').match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : 1e4; };
 export const nowMins = d => d.getHours() * 60 + d.getMinutes();
-// Posiłek bez wyboru znika 2 h po swojej porze (decyzja Michała 14.10); na minionym dniu od razu.
-// now = minuty od północy dla dziś, 'miniony' dla wcześniejszego dnia, null = nic nie chowamy.
-export const MENU_HIDE_AFTER = 120;
 // pending = „Powiem Claude”: zjedzone inaczej, kalorie dopisze Claude (menu_zjedzone) – traktujemy jak zamknięte.
 const slotClosed = s => !!(s.eaten || s.pending);
-// Ostatni posiłek dnia (po godzinie) nie znika do końca dnia (decyzja Michała 26.10: „kolacja zniknie, a ja jeszcze nie jadłem”).
-export const menuLastSlot = menu => (menu?.slots || []).reduce((b, s, i, a) => b < 0 || minsOf(s.time) >= minsOf(a[b].time) ? i : b, -1);
-export const slotGone = (s, now, last = false) => !(last && now !== 'miniony') && !menuChosen(s) && !slotClosed(s) && (now === 'miniony' || (typeof now === 'number' && now >= minsOf(s.time) + MENU_HIDE_AFTER));
+// Posiłek dziś NIGDY nie znika po godzinie – zostaje, aż Michał kliknie „Zjadłem” (decyzja 11.12).
+// Pora (time) to tylko informacja. Zwinięty bywa wyłącznie posiłek bez wyboru na minionym dniu (now === 'miniony').
+export const slotGone = (s, now) => now === 'miniony' && !menuChosen(s) && !slotClosed(s);
 // Suma dnia z menu: stałe + wybrane opcje (albo „coś innego”); „open” = widoczne posiłki jeszcze bez wyboru.
 export function menuTotals(menu, now = null) {
   const out = { kcal: 0, protein: 0, open: [] };
   if (!menu) return out;
   const add = x => { out.kcal += Number(x.kcal) || 0; out.protein += Number(x.protein) || 0; };
   for (const x of menu.stale || []) add(x);
-  const L = menuLastSlot(menu);
-  (menu.slots || []).forEach((s, i) => { if (s.pending && !s.eaten) return; const o = s.inne || menuChosen(s); if (o) add(o); else if (!slotGone(s, now, i === L)) out.open.push(s.label || s.slot); });
+  (menu.slots || []).forEach(s => { if (s.pending && !s.eaten) return; const o = s.inne || menuChosen(s); if (o) add(o); else if (!slotGone(s, now)) out.open.push(s.label || s.slot); });
   return out;
 }
 // Co z menu jeszcze przed Tobą: wybrane, niezjedzone posiłki + niezjedzone stałe (do „zjedzone + zostało w planie”).
@@ -479,7 +475,7 @@ export function menuLeft(menu) {
   return out;
 }
 // „Wybierz menu →” na Dziś: któryś widoczny posiłek nie ma wyboru (zjedzony albo miniony nie wisi).
-export const menuNeedsChoice = (menu, now = null) => !!menu && (menu.slots || []).some((s, i) => !menuChosen(s) && !slotClosed(s) && !slotGone(s, now, i === menuLastSlot(menu)));
+export const menuNeedsChoice = (menu, now = null) => !!menu && (menu.slots || []).some(s => !menuChosen(s) && !slotClosed(s) && !slotGone(s, now));
 // Podpowiedzi „Jadłem coś innego”: tylko to, co Michał naprawdę jadł (bez szablonów z ustawień), najczęstsze na górze, max 5.
 // Bez szukania – tylko posiłki z podobnej pory (±3 h od pory posiłku w menu), żeby przy śniadaniu nie było obiadu; szukanie – cała historia.
 export function otherSuggestions(hist, q, slotTime = null) {
@@ -508,10 +504,10 @@ export function menuSuggest(menu, need) {
 }
 // Ile brakuje do celu: cel − zjedzone − niezjedzone stałe (shake itd. i tak będą); per = na jeden z otwartych, widocznych posiłków.
 export function menuNeed(menu, eaten, target, now) {
-  const left = { kcal: 0, protein: 0 }, L = menuLastSlot(menu);
+  const left = { kcal: 0, protein: 0 };
   for (const x of menu?.stale || []) if (!x.eaten) { left.kcal += Number(x.kcal) || 0; left.protein += Number(x.protein) || 0; }
   const kcal = Math.round((Number(target?.kcal) || 0) - (Number(eaten?.kcal) || 0) - left.kcal), protein = Math.round((Number(target?.protein) || 0) - (Number(eaten?.protein) || 0) - left.protein);
-  const n = Math.max(1, (menu?.slots || []).filter((s, i) => !slotClosed(s) && !slotGone(s, now, i === L)).length);
+  const n = Math.max(1, (menu?.slots || []).filter(s => !slotClosed(s) && !slotGone(s, now)).length);
   return { kcal, protein, per: { kcal: Math.round(kcal / n), protein: Math.round(protein / n) } };
 }
 // Do którego posiłku zapisać wybór „na teraz”: otwarty (niezjedzony, bez „Powiem Claude”) najbliżej godziny now; brak = -1.

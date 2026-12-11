@@ -1078,7 +1078,7 @@ body.kz-on{overflow:hidden}
 
 <script src="vendor/supabase.js"></script>
 <script type="module">
-import { ymd, hoursBetween, isFuture, mealTime, ruleState, dayOnResume, addDays, weekStart, findGap, weekStats, partOfDay, missingToday, planWithoutToggles, parseCoach, quickFromHistory, matchesQuery, nextView, withWorkoutDays, trainingWeeks, progressSummary, sortWorkouts, exerciseProgress, progressFor, setCounts, fmtSet, fmtKg, trendLabel, counters, applyDecision, undoDecision, splitPropozycje, checkinPatch, eveningBrief, feedbackMsg, checkinMsg, MOODS, WORK, workTotals, workAlarm, workAlarmMsg, breakState, workBreakCfg, SOUNDS_STOP, SOUNDS_END, soundTones, fmtClock, fmtHM, workLine, workBrief, PANEL_CARDS, PANEL_TABS, visibleViews, itemKey, parseHours, fmtHoursInput, MENU_SRC, kalorieRozliczenie, menuChosen, menuTotals, menuNeedsChoice, chooseOption, eatItem, uneatItem, menuTimeline, nowMins, slotGone, menuLeft, eatOther, menuOtherMsg, claudeLink, przegladDoPokazania, przegladPozniej, przegladOtworzyc, przegladPrzyciski, przegladDalej, kzNaZywo, kzPostep, kzWidoczne, kzZyski, kzKamien, kzDni, kzLicznik, kzPasek, kzDoPokazania, kzNoweZadanie, kzDniTekst, kzZadaniaZapis, KZ_STATY, KZ_DZWIEKI, kzDzwiekDnia, kzDzwiekiWlaczone, otherSuggestions, menuPage, menuRecipe, MENU_PAGE, menuLastSlot, menuSuggest, menuSlotForNow, chooseSuggested, menuNeed } from './lib.js';
+import { ymd, hoursBetween, isFuture, mealTime, ruleState, dayOnResume, addDays, weekStart, findGap, weekStats, partOfDay, missingToday, planWithoutToggles, parseCoach, quickFromHistory, matchesQuery, nextView, withWorkoutDays, trainingWeeks, progressSummary, sortWorkouts, exerciseProgress, progressFor, setCounts, fmtSet, fmtKg, trendLabel, counters, applyDecision, undoDecision, splitPropozycje, checkinPatch, eveningBrief, feedbackMsg, checkinMsg, MOODS, WORK, workTotals, workAlarm, workAlarmMsg, breakState, workBreakCfg, SOUNDS_STOP, SOUNDS_END, soundTones, fmtClock, fmtHM, workLine, workBrief, PANEL_CARDS, PANEL_TABS, visibleViews, itemKey, parseHours, fmtHoursInput, kalorieRozliczenie, menuChosen, menuTotals, menuNeedsChoice, chooseOption, eatItem, uneatItem, menuTimeline, nowMins, slotGone, menuLeft, eatOther, menuOtherMsg, claudeLink, przegladDoPokazania, przegladPozniej, przegladOtworzyc, przegladPrzyciski, przegladDalej, kzNaZywo, kzPostep, kzWidoczne, kzZyski, kzKamien, kzDni, kzLicznik, kzPasek, kzDoPokazania, kzNoweZadanie, kzDniTekst, kzZadaniaZapis, KZ_STATY, KZ_DZWIEKI, kzDzwiekDnia, kzDzwiekiWlaczone, otherSuggestions, menuPage, menuRecipe, MENU_PAGE, menuSuggest, menuSlotForNow, chooseSuggested, menuNeed } from './lib.js';
 import { pantry, toBuy, stateLine, STAN } from './spizarnia.js';
 import { parsujJedzenie, posilkiDoZapisu, sumyOkresu, parsujTrening, makro } from './glos.js';
 import { PRODUKTY } from './produkty-odzywcze.js';
@@ -1437,13 +1437,12 @@ function renderMenu() {
   const card = $('#menuCard'); card.classList.toggle('hidden', !menu);
   if (!menu) return;
   const now = menuNow();
-  $('#menuNote').classList.toggle('hidden', !menu.note); $('#menuNote').textContent = menu.note || '';
+  // Krótki widok (decyzja 11.12): uzasadnienie dnia (menu.note) nie jest pokazywane – #menuNote zostaje ukryte.
   renderMenuProp(now);
-  const L = menuLastSlot(menu);
   $('#menuList').replaceChildren(...menuTimeline(menu).map(({ kind, i, x }) => {
     const busy = menuBusy.has(kind + i), ch = menuChosen(x), head = el('div', { class: 'mhead' }, el('span', { class: 'mtime' }, x.time || ''), el('b', {}, x.label || x.slot));
-    // Minione bez wyboru: zwinięte do jednej linii z „Pokaż” (ostatni posiłek dnia nigdy – decyzja 26.10).
-    const gone = slotGone(x, now, i === L), tg = () => { menuGoneOpen.has(i) ? menuGoneOpen.delete(i) : menuGoneOpen.add(i); renderMenu(); };
+    // Miniony dzień, posiłek bez wyboru: zwinięty do jednej linii z „Pokaż”. Dziś nic nie znika po godzinie (decyzja 11.12).
+    const gone = slotGone(x, now), tg = () => { menuGoneOpen.has(i) ? menuGoneOpen.delete(i) : menuGoneOpen.add(i); renderMenu(); };
     if (gone && !menuGoneOpen.has(i)) { head.append(el('span', { class: 'muted' }, 'minęło'), el('button', { class: 'ghost small', 'aria-expanded': 'false', onclick: tg }, 'Pokaż')); return el('div', { class: 'mslot mgone' }, head); }
     if (gone) head.append(el('button', { class: 'ghost small', 'aria-expanded': 'true', onclick: tg }, 'Zwiń'));
     if (x.pending && !x.eaten) return el('div', { class: 'mslot' }, head, el('div', { class: 'mdone' },
@@ -1463,8 +1462,7 @@ function renderMenu() {
     const opts = el('div', { class: 'mopts', role: 'radiogroup', 'aria-label': x.label || x.slot }, ...(all ? pg.idx : [x.chosen]).map(oi => {
       const o = x.options[oi], on = x.chosen === oi, steps = menuRecipe(o);
       return el('div', { class: 'mopt-w' }, el('button', { class: 'mopt' + (on ? ' on' : ''), role: 'radio', 'aria-checked': String(on), onclick: () => chooseMenu(i, oi) },
-        el('span', { class: 'n' }, o.name), el('span', { class: 'm' }, kg(o)),
-        el('span', { class: 'src' + (o.domyslne || x.ustalone ? ' dom' : '') }, (MENU_SRC[o.src] || o.src || '') + (o.domyslne ? ' · zwykle' : ''))),
+        el('span', { class: 'n' }, o.name), el('span', { class: 'm' }, kg(o))),
         steps.length ? recipeEl(pk + ':' + oi, steps) : '');
     }), all && pg.pages > 1 ? el('button', { class: 'ghost small mnext', onclick: () => { menuPg[pk] = pg.page + 1; renderMenu(); } }, 'Zaproponuj coś innego', el('span', { class: 'muted' }, (pg.page + 1) + '/' + pg.pages)) : '');
     if (ch && many) head.append(el('button', { class: 'ghost small', 'aria-expanded': String(all), onclick: () => { if (menuOpen.has(i)) menuOpen.delete(i); else { menuOpen.add(i); menuPg[pk] = Math.floor(x.chosen / MENU_PAGE); } renderMenu(); } }, all ? 'Gotowe' : 'Zmień'));

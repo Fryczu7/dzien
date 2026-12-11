@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { menuTotals, menuNeedsChoice, chooseOption, eatItem, uneatItem, menuTimeline, menuChosen, slotGone, menuLeft, eatOther, menuOtherMsg, MENU_SRC, menuPage, menuRecipe, MENU_PAGE, menuLastSlot, menuSuggest, menuSlotForNow, chooseSuggested, menuNeed } from '../lib.js';
+import { menuTotals, menuNeedsChoice, chooseOption, eatItem, uneatItem, menuTimeline, menuChosen, slotGone, menuLeft, eatOther, menuOtherMsg, MENU_SRC, menuPage, menuRecipe, MENU_PAGE, menuSuggest, menuSlotForNow, chooseSuggested, menuNeed } from '../lib.js';
 
 const opt = (name, kcal, protein, src) => ({ name, kcal, protein, src, detail: name + ' – skład' });
 const menu = () => ({
@@ -80,22 +80,23 @@ test('menuChosen i menuTimeline: posiłki po godzinie, stałe osobno', () => {
   assert.deepEqual(menuTimeline(null), []);
 });
 
-test('slotGone: posiłek bez wyboru znika 2 h po swojej porze, na minionym dniu od razu', () => {
-  const m = menu(), sn = m.slots[0]; // 11:00
-  assert.equal(slotGone(sn, 12 * 60 + 59), false);
-  assert.equal(slotGone(sn, 13 * 60), true);
+test('slotGone: dziś posiłek nie znika po godzinie (decyzja 11.12), zwija się tylko na minionym dniu', () => {
+  const m = menu(), sn = m.slots[0]; sn.time = '9:30';
+  assert.equal(slotGone(sn, 11 * 60 + 30), false, 'o 11:30 śniadanie z 9:30 dalej widać');
+  assert.equal(slotGone(sn, 23 * 60 + 59), false);
   assert.equal(slotGone(sn, 'miniony'), true);
   assert.equal(slotGone(sn, null), false);
-  sn.chosen = 0; assert.equal(slotGone(sn, 16 * 60), false, 'wybrany zostaje, żeby kliknąć „Zjadłem”');
-  sn.chosen = null; sn.eaten = true; assert.equal(slotGone(sn, 16 * 60), false);
+  sn.chosen = 0; assert.equal(slotGone(sn, 'miniony'), false, 'wybrany zostaje, żeby kliknąć „Zjadłem”');
+  sn.chosen = null; sn.eaten = true; assert.equal(slotGone(sn, 'miniony'), false);
 });
 
-test('menuNeedsChoice i menuTotals.open o 16:00: śniadanie z 11:00 już nie wisi', () => {
+test('menuNeedsChoice i menuTotals.open o 16:00: śniadanie z 11:00 bez wyboru dalej czeka', () => {
   const m = menu(), o16 = 16 * 60;
-  assert.deepEqual(menuTotals(m, o16).open, ['Obiad', 'Kolacja']);
+  assert.deepEqual(menuTotals(m, o16).open, ['Śniadanie', 'Obiad', 'Kolacja']);
   m.slots[1].chosen = 0; m.slots[2].chosen = 0;
-  assert.equal(menuNeedsChoice(m, o16), false);
-  assert.equal(menuNeedsChoice(m), true, 'bez godziny – śniadanie dalej czeka');
+  assert.equal(menuNeedsChoice(m, o16), true);
+  m.slots[0].eaten = true; assert.equal(menuNeedsChoice(m, o16), false, 'zjedzone – już nie wisi');
+  assert.equal(menuNeedsChoice(menu(), 'miniony'), false);
 });
 
 test('menuLeft: zostało w planie = wybrane niezjedzone + niezjedzone stałe', () => {
@@ -144,15 +145,12 @@ test('menuRecipe: tablica albo tekst, puste kroki wypadają, brak = []', () => {
   assert.deepEqual(menuRecipe(null), []);
 });
 
-test('ostatni posiłek dnia nie znika po godzinie (decyzja 26.10), wcześniejsze tak', () => {
+test('żaden posiłek nie znika o 23:00, na minionym dniu zwijają się tylko te bez wyboru', () => {
   const m = menu(), o23 = 23 * 60;
-  assert.equal(menuLastSlot(m), 2);
-  assert.equal(menuLastSlot({ slots: [] }), -1);
-  assert.equal(slotGone(m.slots[2], o23, true), false);
-  assert.equal(slotGone(m.slots[2], 'miniony', true), true, 'miniony dzień – bez zmian');
-  assert.deepEqual(menuTotals(m, o23).open, ['Kolacja']);
+  assert.deepEqual(menuTotals(m, o23).open, ['Śniadanie', 'Obiad', 'Kolacja']);
+  assert.deepEqual(menuTotals(m, 'miniony').open, []);
   assert.equal(menuNeedsChoice(m, o23), true);
-  m.slots[2].chosen = 0; assert.equal(menuNeedsChoice(m, o23), false);
+  m.slots.forEach(s => { s.chosen = 0; }); assert.equal(menuNeedsChoice(m, o23), false);
 });
 
 test('menuSuggest: bez dubli, najbliższe brakującym kaloriom i białku na górze', () => {
